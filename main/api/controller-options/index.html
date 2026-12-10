@@ -2545,6 +2545,8 @@
       
         
       
+        
+      
     
     
     
@@ -2661,6 +2663,34 @@
     
   
     Threat Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/migration-3.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade to 3.0
   
 
     
@@ -5287,6 +5317,18 @@
 <td>int</td>
 <td>0</td>
 <td>Maximum size of Vault token cache. Only used if --enable-vault-token-cache is set.</td>
+</tr>
+<tr>
+<td><code>--enable-dvls-client-cache</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>Enable DVLS client cache. Stores that share a server and application credentials reuse one DVLS session instead of logging in on each reconciliation.</td>
+</tr>
+<tr>
+<td><code>--dvls-client-cache-size</code></td>
+<td>int</td>
+<td>1024</td>
+<td>Maximum size of the DVLS client cache. Only used if --enable-dvls-client-cache is set.</td>
 </tr>
 <tr>
 <td><code>--experimental-enable-aws-session-cache</code></td>
