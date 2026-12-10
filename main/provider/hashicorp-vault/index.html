@@ -6634,10 +6634,10 @@ To use PushSecret, you need to give <code>create</code>, <code>read</code> and <
 <span class="w">        </span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.external-secrets.io/v1alpha1</span>
 <span class="w">        </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PushSecretMetadata</span>
 <span class="w">        </span><span class="nt">spec</span><span class="p">:</span>
-<span class="w">          </span><span class="c1"># Merge (default): keep the custom metadata already present on the</span>
-<span class="w">          </span><span class="c1">#   Vault secret and merge the keys below into it.</span>
-<span class="w">          </span><span class="c1"># Replace: replace the entire custom metadata of the Vault secret</span>
-<span class="w">          </span><span class="c1">#   with the keys below.</span>
+<span class="w">          </span><span class="c1"># Replace (default): replace the entire custom metadata of the Vault</span>
+<span class="w">          </span><span class="c1">#   secret with the keys below.</span>
+<span class="w">          </span><span class="c1"># Merge: keep the custom metadata already present on the Vault</span>
+<span class="w">          </span><span class="c1">#   secret and merge the keys below into it.</span>
 <span class="w">          </span><span class="nt">mergePolicy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Merge</span>
 <span class="w">          </span><span class="nt">customMetadata</span><span class="p">:</span>
 <span class="w">            </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dev</span>
@@ -6655,8 +6655,8 @@ To use PushSecret, you need to give <code>create</code>, <code>read</code> and <
 <tbody>
 <tr>
 <td><code>mergePolicy</code></td>
-<td>string: <code>Merge</code>, <code>Replace</code></td>
-<td><code>Merge</code> (default) merges <code>customMetadata</code> into the custom metadata already present on the Vault secret, keeping existing keys that are not part of the spec. <code>Replace</code> replaces the entire custom metadata with <code>customMetadata</code>.</td>
+<td>string: <code>Replace</code>, <code>Merge</code></td>
+<td><code>Replace</code> (default, as in the GCP Secret Manager provider) replaces the entire custom metadata with <code>customMetadata</code>. <code>Merge</code> merges <code>customMetadata</code> into the custom metadata already present on the Vault secret, keeping existing keys that are not part of the spec.</td>
 </tr>
 <tr>
 <td><code>customMetadata</code></td>
@@ -6667,9 +6667,11 @@ To use PushSecret, you need to give <code>create</code>, <code>read</code> and <
 </table>
 <p>For example, if a secret currently has the custom metadata <code>managed-by: external-secrets, team: payments</code> and you push <code>customMetadata: {environment: dev}</code>, the result is:</p>
 <ul>
-<li><code>Merge</code>: <code>managed-by: external-secrets, team: payments, environment: dev</code></li>
 <li><code>Replace</code>: <code>managed-by: external-secrets, environment: dev</code> (the <code>team</code> key is dropped)</li>
+<li><code>Merge</code>: <code>managed-by: external-secrets, team: payments, environment: dev</code></li>
 </ul>
+<p>The <code>managed-by: external-secrets</code> key is always set. ESO keeps the custom metadata in sync on every reconcile, also when the secret data did not change.</p>
+<p>Without a <code>metadata</code> field, PushSecret behaves as before: it writes only <code>managed-by: external-secrets</code>, together with a change of the secret data.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>If the referenced store uses a KV v1 engine, the <code>metadata</code> field is silently ignored and the secret data is still pushed.</p>
